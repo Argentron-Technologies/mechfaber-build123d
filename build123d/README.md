@@ -9,7 +9,7 @@ is a modified copy of build123d 0.14.0 that names no geometry kernel. It reaches
     kernel -> adapter -> mechfaber-cad-kernel (the interface) -> mechfaber-build123d
 
 Any kernel with an adapter can be behind it. There is one adapter today, `mechfaber-cad-solidcore`, for
-[solidcore](https://github.com/tangency-labs/solidcore).
+[solidcore](https://github.com/Argentron-Technologies/solidcore).
 
 It is not the upstream project and is not endorsed by it. Please report problems with this package here, not there.
 
