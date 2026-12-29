@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mechfaber-build123d"
-version = "0.14.0+mechfaber.15"
+version = "0.14.0+mechfaber.16"
 authors = [
     {name = "Roger Maitland", email = "gumyr9@gmail.com"},
 ]
@@ -26,7 +26,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "mechfaber-cad-kernel >= 1.2.13",
+    "mechfaber-cad-kernel >= 2.0, < 3",
     "typing_extensions >= 4.16.0, < 5",
     "numpy >= 2, < 3",
     "scipy",
@@ -48,6 +48,7 @@ dependencies = [
 "Upstream" = "https://github.com/gumyr/build123d"
 
 [project.optional-dependencies]
+solidcore = ["mechfaber-cad-solidcore >= 2.0, < 3"]
 development = ["pytest"]
 
 [tool.setuptools.packages.find]

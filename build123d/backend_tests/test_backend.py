@@ -31,12 +31,12 @@ def _imports(path: Path) -> set[str]:
 
 
 def test_fork_never_imports_an_adapter():
-    """The fork reaches a kernel only through faber and cadkernel: no adapter module, whatever kernel is active"""
+    """The fork reaches a kernel only through mechfaber_cad_kernel: no adapter module, whatever kernel is active"""
     offenders = []
     for path in SRC.rglob("*.py"):
         for name in _imports(path):
             root = name.split(".")[0]
-            if root.startswith("cadkernel_") or root in ("solidcore",):
+            if root == "cadkernel" or (root.startswith("mechfaber_cad_") and root != "mechfaber_cad_kernel"):
                 offenders.append(f"{path.relative_to(SRC)}: {name}")
     assert not offenders, offenders
 
@@ -85,7 +85,7 @@ def test_native_is_deterministic(tmp_path):
 
 
 def test_native_refuses_another_kernel(tmp_path):
-    from cadkernel.types import NativeBytes
+    from mechfaber_cad_kernel.types import NativeBytes
 
     p = tmp_path / "x.tmp"
     export_native(_part(), p)

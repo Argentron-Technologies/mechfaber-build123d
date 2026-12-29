@@ -1,8 +1,17 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-/build/
-/dist/
+build/
+dist/
+/target/
+*.pyd
+*.so
+*.dylib
+*.dll
+*.pdb
+*.whl
+# local builds on another copy of the kernel
+/.cargo/
 .pytest_cache/
 .venv/
 venv/

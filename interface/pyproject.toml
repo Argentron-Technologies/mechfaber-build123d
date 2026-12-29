@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# The interface only, in plain Python: no kernel and nothing compiled. An adapter package brings the kernel, such as
+# mechfaber-cad-solidcore (adapters/solidcore).
+[project]
+name = "mechfaber-cad-kernel"
+version = "2.0.0"
+description = "One Python interface to B-rep CAD kernels"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LGPL-2.1-only"
+license-files = ["LICENSE"]
+classifiers = ["Programming Language :: Python :: 3"]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mechfaber_cad_kernel = ["py.typed"]

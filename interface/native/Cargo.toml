@@ -1,0 +1,12 @@
+[package]
+name = "mfcad-py"
+description = "ICadKernel handles and operations for Python (numpy columns): the code every kernel adapter's Python module shares"
+edition.workspace = true
+license.workspace = true
+version = "0.1.0"
+publish = false
+
+[dependencies]
+mfcad-kernel = { path = "../../third_party/MechFaber.CadKernel/Abstraction" }
+pyo3 = { version = "0.25", features = ["extension-module", "abi3-py310", "generate-import-lib"] }
+numpy = "0.25"

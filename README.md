@@ -2,47 +2,41 @@
 
 A Kernel Independent implementation for build123d.
 
-[build123d](https://github.com/gumyr/build123d) is a Python CAD library written on Open CASCADE Technology. This
-is a modified copy of build123d 0.14.0 that reaches its geometry kernel only through `mechfaber_cad_kernel`, the
-Python package of MechFaber.CadKernel. The kernel behind it today is
-[solidcore](https://github.com/tangency-labs/solidcore).
+| | Folder | Package | Licence |
+|---|---|---|---|
+| 1. Interface | [`interface`](interface) | `mechfaber-cad-kernel` | LGPL-2.1 |
+| 2. Adapters, one per kernel | [`adapters/solidcore`](adapters/solidcore) | `mechfaber-cad-solidcore` | LGPL-2.1 |
+| 3. build123d | [`build123d`](build123d) | `mechfaber-build123d` | Apache-2.0, one file LGPL-2.1 |
 
-It is not the upstream project and is not endorsed by it. Please report problems with this package here, not there.
+build123d and the adapters each depend on the interface, and never on each other. An adapter for Open CASCADE
+Technology, `mechfaber-cad-occt`, is planned and not written yet. [adapters/README.md](adapters/README.md) says how to add
+one.
 
 ## Use
 
-The import name is unchanged, so scripts keep `from build123d import *`:
-
-```python
-from build123d import *
-
-with BuildPart() as part:
-    Box(40, 30, 10)
-    fillet(part.edges().filter_by(Axis.Z), 3)
-
-export_step(part.part, "plate.step")
+```sh
+pip install "mechfaber-build123d[solidcore]"
 ```
 
-It takes the place of upstream build123d. Both install a package called `build123d`, so uninstall one before you
-install the other.
+[build123d/README.md](build123d/README.md) shows a script and what differs from upstream build123d.
 
-## What differs from upstream
+## Build and test
 
-- `import OCP` is refused, and the error names the build123d call to use instead.
-- `export_brep` and `import_brep` use the kernel's own format, not Open CASCADE's.
-- Tests marked as expected failures in `tests` show the other known differences.
-
-## Tests
+You need Python 3.11 or later, Rust and a C++ compiler.
 
 ```sh
-pip install -e .[development]
-python -m pytest tests backend_tests
+git submodule update --init third_party/MechFaber.CadKernel
+git -C third_party/MechFaber.CadKernel submodule update --init third_party/draco
+pip install -e interface ./adapters/solidcore -e "build123d[development]"
+python -m pytest tests                      # the licences and dependencies of the packages
+python -m pytest interface/tests
+python -m pytest adapters/solidcore/tests
+python -m pytest build123d/tests build123d/backend_tests
 ```
 
-`tests` comes from upstream; `backend_tests` covers what this version changes.
+`third_party/MechFaber.CadKernel` has the Rust side of the kernels, which the .NET packages use too.
 
 ## Licence
 
-Apache License 2.0 ([LICENSE](LICENSE)), except `src/build123d/_gp.py`, which is under the LGPL 2.1
-([LICENSE-LGPL-2.1.txt](LICENSE-LGPL-2.1.txt)). build123d is copyright Roger Maitland and the build123d contributors; the
-changes are copyright (c) 2026-27 Argentron Technologies Private Limited. See [NOTICE](NOTICE).
+Each folder has its own licence file, as the table says. Changes and additions are copyright (c) 2026-27 Argentron
+Technologies Private Limited. build123d is copyright Roger Maitland and the build123d contributors.

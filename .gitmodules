@@ -1,0 +1,3 @@
+[submodule "third_party/MechFaber.CadKernel"]
+	path = third_party/MechFaber.CadKernel
+	url = ../MechFaber.CadKernel
