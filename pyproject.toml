@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# mechfaber-build123d: build123d 0.14.0's API (import name `build123d`, unchanged) on
+# mechfaber_cad_kernel, with whichever kernel adapter is installed. It replaces upstream build123d: both install the
+# `build123d` package, so they cannot be installed together (Python packaging has no conflicts field: the
+# fork warns at import when the upstream `build123d` distribution is also present).
+
+[project]
+name = "mechfaber-build123d"
+version = "0.14.0+mechfaber.15"
+authors = [
+    {name = "Roger Maitland", email = "gumyr9@gmail.com"},
+]
+description = "A Kernel Independent implementation for build123d"
+readme = "README.md"
+requires-python = ">= 3.11, < 3.15"
+keywords = ["3d models", "3d printing", "3d", "brep", "cad", "python"]
+license = {text = "Apache-2.0 AND LGPL-2.1-only"}
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: GNU Lesser General Public License v2 (LGPLv2)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+
+dependencies = [
+    "mechfaber-cad-kernel >= 1.2.13",
+    "typing_extensions >= 4.16.0, < 5",
+    "numpy >= 2, < 3",
+    "scipy",
+    "svgpathtools >= 1.5.1, < 2",
+    "anytree >= 2.8.0, < 3",
+    "ezdxf >= 1.1.0, < 2",
+    "fonttools >= 4.39.0, < 5",
+    "ipython >= 8.0.0, < 10",
+    "trianglesolver",
+    "webcolors ~= 24.8.0",
+    "bd_materials >= 0.2.0, < 0.3.0",
+    "lib3mf >= 2.3.1",
+    "threejs_materials",
+    "pygltflib",
+    "requests",
+]
+
+[project.urls]
+"Upstream" = "https://github.com/gumyr/build123d"
+
+[project.optional-dependencies]
+development = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["build123d._dev"]
+
+[tool.setuptools.package-data]
+build123d = ["py.typed", "data/fonts/*", "data/fonts/*/*", "template_render.js"]
