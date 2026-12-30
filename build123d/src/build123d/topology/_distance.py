@@ -4,7 +4,7 @@ Minimal distance between shapes on the faber backend (upstream: BRepExtrema_Dist
 Every pair is measured by the kernel: bodies (solids, shells, faces) by ICadKernel ``closest_points``,
 curves against curves by ``curve_distance`` and a point against curves by ``curve_nearest``.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

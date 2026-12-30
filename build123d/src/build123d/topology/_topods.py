@@ -17,7 +17,7 @@ semantics are kept as bookkeeping beside the geometry:
   at, composed as OCCT composes it: the sub-shapes of a located shape carry its Location, and a compound's
   members carry the compound's Location times their own.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

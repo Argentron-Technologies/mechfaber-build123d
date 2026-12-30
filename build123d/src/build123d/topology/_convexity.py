@@ -8,7 +8,7 @@ Convexity of a Vertex, Edge or Face relative to the shape it was selected from (
 * Vertex: selected through a face, the turn of that face's boundary at the corner; selected off a solid or
   shell, the creases of the edges meeting there.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

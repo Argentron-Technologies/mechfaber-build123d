@@ -19,7 +19,7 @@ that parameterisation (mfcad_kernel's curves6b.rs documents them):
 Nothing is computed here: every value comes from the kernel (``_native.curve_*``); a curve's
 definition (frame, radii, poles...) is read once, when the kernel hands the curve over.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mechfaber-build123d"
-version = "0.14.0+mechfaber.16"
+version = "0.14.0.post16"
 authors = [
     {name = "Roger Maitland", email = "gumyr9@gmail.com"},
 ]
@@ -17,10 +17,10 @@ description = "A Kernel Independent implementation for build123d"
 readme = "README.md"
 requires-python = ">= 3.11, < 3.15"
 keywords = ["3d models", "3d printing", "3d", "brep", "cad", "python"]
-license = {text = "Apache-2.0 AND LGPL-2.1-only"}
+license = {text = "LGPL-2.1-only AND Apache-2.0"}
 classifiers = [
-    "License :: OSI Approved :: Apache Software License",
     "License :: OSI Approved :: GNU Lesser General Public License v2 (LGPLv2)",
+    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
 ]

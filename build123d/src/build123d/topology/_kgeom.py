@@ -6,7 +6,7 @@ Curves cross as the pieces the fork already holds (``("line" | "arc" | "nurbs", 
 (a fork body's ``_shape``). The arguments keep the old adapter's spelling, so a call site changes only its
 receiver.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

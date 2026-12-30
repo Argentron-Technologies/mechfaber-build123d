@@ -11,7 +11,7 @@ for a body that has any). Indices are the handle's (the record's canonical order
 
 Nothing here (or anywhere in the fork) reaches the old engine: a body holds a native handle only.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

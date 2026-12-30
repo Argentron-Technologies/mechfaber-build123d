@@ -40,7 +40,7 @@ install the other.
 
 - `import OCP` is refused, and the error names the build123d call to use instead.
 - `export_brep` and `import_brep` use the kernel's own format, not Open CASCADE's.
-- Tests marked as expected failures in `tests` show the other known differences.
+- Some of build123d's own tests fail on solidcore. The repository's README says which and why.
 
 ## Tests
 
@@ -49,6 +49,6 @@ to run them.
 
 ## Licence
 
-Apache License 2.0 ([LICENSE](LICENSE)), except `src/build123d/_gp.py`, which is under the LGPL 2.1
-([LICENSE-LGPL-2.1.txt](LICENSE-LGPL-2.1.txt)). build123d is copyright Roger Maitland and the build123d contributors; the
-changes are copyright (c) 2026-27 Argentron Technologies Private Limited. See [NOTICE](NOTICE).
+LGPL 2.1 ([LICENSE](LICENSE)) for this version's changes and additions, copyright (c) 2026-27 Argentron Technologies
+Private Limited. The code of build123d in it, copyright Roger Maitland and the build123d contributors, stays under the
+Apache License 2.0 ([LICENSE-APACHE.txt](LICENSE-APACHE.txt)). See [NOTICE](NOTICE).

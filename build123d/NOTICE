@@ -5,9 +5,14 @@ This is a modified version of build123d 0.14.0. Argentron Technologies changed
 its files so that the library reaches its geometry kernel only through
 mechfaber_cad_kernel, and added the files that do this. Open CASCADE
 Technology, named in build123d's own notice below, is not a dependency of this
-version, but src/build123d/_gp.py contains code translated from it. That file is
-licensed under the GNU Lesser General Public License, version 2.1 (see
-LICENSE-LGPL-2.1.txt). The notice of build123d follows.
+version, but src/build123d/_gp.py contains code translated from it, which is
+under the GNU Lesser General Public License, version 2.1.
+
+Argentron's changes and additions are licensed under the GNU Lesser General
+Public License, version 2.1 (see LICENSE). The code of build123d, in the files
+that come from it and wherever it was moved to another file, stays under the
+Apache License, Version 2.0 (see LICENSE-APACHE.txt). The original is at
+https://github.com/gumyr/build123d. The notice of build123d follows.
 
 -------------------------------------------------------------------------------
 

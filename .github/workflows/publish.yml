@@ -1,0 +1,43 @@
+# Sends a release's wheels to PyPI when a person publishes the draft that release.yml made. It uses the very files that
+# were tested and are on the release, and builds nothing.
+#
+# PyPI waits until the repository is public: a version there can never be replaced. For a release published before that,
+# use "Run workflow" with its tag later on.
+#
+# There is no stored key: PyPI trusts this workflow by name (Trusted Publishing). Each of the three projects,
+# mechfaber-build123d, mechfaber-cad-kernel and mechfaber-cad-solidcore, needs this repository, publish.yml and the
+# environment "pypi" entered on pypi.org. A wheel whose version is there already is skipped.
+name: Publish packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of a published release, such as v0.14.0.post16
+        required: true
+
+permissions: {}
+
+jobs:
+  pypi:
+    name: PyPI
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Take the wheels from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft -R "$GITHUB_REPOSITORY")" = false || { echo "::error::$TAG is still a draft"; exit 1; }
+          gh release download "$TAG" --pattern '*.whl' --dir dist -R "$GITHUB_REPOSITORY"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true

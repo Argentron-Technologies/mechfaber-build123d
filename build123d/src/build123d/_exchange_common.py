@@ -9,7 +9,7 @@ Shared helpers of the faber backend's exchange modules (STEP, glTF, OBJ, STL, 3M
   and surface-parameter UVs;
 - writing bytes to a path or a binary stream.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

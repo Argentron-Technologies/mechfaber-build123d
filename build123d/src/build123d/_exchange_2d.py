@@ -17,7 +17,7 @@ Here an edge is a chain of exact curve pieces (``("line" | "arc" | "nurbs" | "he
 ``hidden_lines``: exact projections of free-form edges, NURBS pieces joined) and returns build123d-ready edge
 pieces in upstream Drawing's frame.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

@@ -1,0 +1,29 @@
+name: Something is wrong
+description: A crash, a wrong result, or an operation that is refused and should work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the full error text, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The code that shows it
+      description: The shorter, the better. If a part shows the problem and you may share it, attach the smallest one that does. Issues are public.
+      render: python
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Package and Python version
+      placeholder: mechfaber-build123d 0.14.0.post16, Python 3.13
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Platform
+      options: [Windows x64, Linux x64, macOS on Apple silicon]
+    validations:
+      required: true

@@ -4,7 +4,7 @@ lie on the same surface and share an edge are merged into one face, and edges on
 vertex are joined - the kernel's ICadKernel ``unify_same_domain``. Loose edges and wires have their straight
 runs joined where two edges meet at a point no other edge ends at (``unify_curves``).
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

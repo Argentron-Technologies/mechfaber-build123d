@@ -3,7 +3,7 @@ Queries on the curves of ``_curves1d``, each one kernel call (ICadKernel, step 6
 and the parameter at a length, the nearest point, curve / curve intersections, deflection sampling,
 Frenet frames, approximation by B-splines, and line / circle fits.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

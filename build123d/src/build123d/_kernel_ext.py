@@ -10,7 +10,7 @@ Extensions of the faber backend to the build123d namespace (not in upstream buil
   export -> import -> export is byte-identical); writes only the exact path given, once; the format never
   depends on the file name or extension.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

@@ -17,7 +17,7 @@ kernel's face: faces build123d makes itself from a Plane or from wires record th
 (the plane's own, or the frame OCCT derives from the normal), carried through transforms; faces read from a
 solid get the kernel's default (OCCT's frame of the canonical normal).
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

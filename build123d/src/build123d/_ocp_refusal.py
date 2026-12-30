@@ -10,7 +10,7 @@ against a placeholder are simply False, so code that only tests types keeps work
 The finder sits first on ``sys.meta_path`` for the ``OCP`` package only, so a real OCP installed in the same
 environment is shadowed once build123d is imported: OCCT calls on this backend's shapes could never work.
 
-Part of the mechfaber build123d fork (Apache-2.0, as build123d).
+Part of the mechfaber build123d fork (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

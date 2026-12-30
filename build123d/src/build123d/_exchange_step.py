@@ -8,7 +8,7 @@ length unit. This module only turns build123d's assembly tree into the kernel's 
 upstream's ``_create_xde`` gives them, each node's own or inherited colour, its location) and the kernel's
 product tree back into build123d shapes.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

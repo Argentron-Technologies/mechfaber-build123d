@@ -7,7 +7,7 @@ its area (unit surface density), as OCCT's surface properties give them: upstrea
 any shape, which for an open face gives origin-dependent numbers that are no property of it (a documented
 divergence). A shape with neither (edges, vertices) has none (zeros).
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ This module holds that table (names and linear RGB values, as OCCT defines them)
 the parts of Quantity_ColorRGBA's interface build123d code and scripts use (GetRGB().Red() / Green() / Blue()
 / Values(), Alpha()); it is a tuple of the sRGB components and alpha, so tuple use keeps working.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

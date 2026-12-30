@@ -8,7 +8,7 @@ one mesh per part with one primitive per face (POSITION, NORMAL, TEXCOORD_0 from
 indices), lengths in metres, one material per colour (sRGB colour converted to linear, alpha as opacity,
 double sided). Names are UTF-8.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

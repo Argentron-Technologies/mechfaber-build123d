@@ -6,7 +6,7 @@ kernel path: solids go through the kernel's 3D boolean; faces through ICadKernel
 grouped by plane and combined by the kernel's 2D boolean); edges and wires are gathered (fuse) or trimmed by
 curve intersection. Operands lying apart from the rest are kept as they are in a fuse (``overlap_groups``).
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

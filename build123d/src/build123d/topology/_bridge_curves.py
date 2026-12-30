@@ -12,7 +12,7 @@ edges unchanged. Pieces, lengths, transforms and joins are kernel calls (ICadKer
 A ``OrientedWireNode`` is a ``WireNode`` with an orientation flag: a reversed wire lists its edges the
 other way round, each reversed.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

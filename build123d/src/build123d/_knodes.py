@@ -12,7 +12,7 @@ are ordered edges; vertices are points; compounds are tuples of nodes.
 Any build123d class can be built from any node (``Part(Compound(x).wrapped)`` is a common upstream
 idiom), so the node kind, not the Python class, says what a shape is.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

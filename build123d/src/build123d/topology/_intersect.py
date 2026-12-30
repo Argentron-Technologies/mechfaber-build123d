@@ -12,7 +12,7 @@ so every class gets the same semantics without its own override; the geometry is
 * a curve against anything: ``clip_curve`` (the parts on / in the other shape, and the isolated points
   where it meets it)
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

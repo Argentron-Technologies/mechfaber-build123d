@@ -7,7 +7,7 @@ kernel's and comes back sorted by side: solids by a plane (ICadKernel ``split_pl
 (``split_sheet_by``); edges and wires at the points where they cross the tool (``curve_split_params``). A
 shell's or wire's pieces on one side are joined again where they connect (``sew_regions``).
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

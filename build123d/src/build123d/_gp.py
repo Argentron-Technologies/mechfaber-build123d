@@ -10,7 +10,7 @@ upstream build123d, so the fork remains easy to diff and rebase.
 Semantics follow OCCT's documented behaviour (gp_Trsf keeps a scale factor apart from a proper
 rotation; a mirror has a negative scale; gp_Ax2 picks an X direction the same way OCCT does).
 
-This file is licensed under the LGPL 2.1 (LICENSE-LGPL-2.1.txt), unlike the rest of the package. Its rotation
+This file is licensed under the LGPL 2.1 (LICENSE). Its rotation
 code is translated to Python from Open CASCADE Technology (gp_Quaternion), Copyright (c) OPEN CASCADE SAS and
 contributors; changed by Argentron Technologies, 2026.
 """

@@ -1,0 +1,120 @@
+# A tag builds the wheels on each platform, installs them on each as a customer would, runs the README's example and the
+# tests on them, and leaves them on a DRAFT release. A person looks at it and publishes it, and only then does publish.yml
+# send them to PyPI. The tag is v and the version of mechfaber-build123d, such as v0.14.0.post16.
+# "Run workflow" does the same without a release: the wheels are on the run's page.
+#
+# It needs MechFaber.CadKernel, which this repository's token can read only once that one is public.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Plain Python wheels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: The tag is the package's version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(uv run --no-project python -c "import tomllib; print(tomllib.load(open('build123d/pyproject.toml', 'rb'))['project']['version'])")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "::error::The tag is $GITHUB_REF_NAME and the package is $version"; exit 1; }
+      - name: Build
+        run: uv build --wheel interface -o dist && uv build --wheel build123d -o dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-python
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+
+  adapter:
+    name: solidcore adapter (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # On Linux it builds inside the manylinux_2_28 image, so that the wheel loads on older systems too.
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          working-directory: adapters/solidcore
+          rust-toolchain: 1.92.0
+          manylinux: "2_28"
+          args: --locked --out ${{ github.workspace }}/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels-${{ matrix.os }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+
+  install:
+    name: Install and use (${{ matrix.os }}, Python ${{ matrix.python }})
+    needs: [python, adapter]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: wheels
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the wheels
+        run: uv venv && uv pip install --find-links wheels --only-binary mechfaber-build123d,mechfaber-cad-kernel,mechfaber-cad-solidcore "mechfaber-build123d[solidcore]" pytest pytest-xdist
+      - name: Run the README's example
+        run: uv run --no-project python .github/readme_example.py
+      - name: Test
+        shell: bash
+        run: |
+          uv run --no-project python -m pytest adapters/solidcore/tests -q
+          uv run --no-project python -m pytest build123d/backend_tests -q
+          uv run --no-project python -m pytest build123d/tests -q -n auto --junitxml=suite.xml || true
+          uv run --no-project python .github/known_failures.py suite.xml
+
+  draft:
+    name: Draft release
+    needs: install
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: wheels
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" wheels/*.whl --draft --generate-notes --verify-tag -R "$GITHUB_REPOSITORY"

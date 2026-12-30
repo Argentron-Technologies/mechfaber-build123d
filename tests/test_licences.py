@@ -15,7 +15,7 @@ INTERFACE = "mechfaber-cad-kernel"
 PACKAGES = {
     "interface": ("LGPL-2.1-only", {"LICENSE": LGPL}),
     "adapters/solidcore": ("LGPL-2.1-only AND Apache-2.0", {"licenses/LICENSE-LGPL-2.1.txt": LGPL, "licenses/LICENSE": APACHE}),
-    "build123d": ("Apache-2.0 AND LGPL-2.1-only", {"LICENSE": APACHE, "LICENSE-LGPL-2.1.txt": LGPL}),
+    "build123d": ("LGPL-2.1-only AND Apache-2.0", {"LICENSE": LGPL, "LICENSE-APACHE.txt": APACHE}),
 }
 
 
@@ -49,7 +49,19 @@ def test_dependencies_only_point_at_the_interface():
         assert ours(project(folder)["dependencies"]) == {INTERFACE}, folder
 
 
-def test_only_the_marked_file_of_build123d_is_lgpl():
-    marked = {p.name for p in (ROOT / "build123d/src").rglob("*.py")
-              if re.search(r"Lesser General Public|LGPL", p.read_text(encoding="utf-8"))}
-    assert marked == {"_gp.py"}
+def test_the_repository_is_lgpl():
+    assert LGPL in (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+
+def test_a_file_of_build123d_keeps_its_licence_and_a_file_of_ours_is_lgpl():
+    """A file states one licence: build123d's own headers stay as they came, and the files added here say LGPL."""
+    apache, lgpl = set(), set()
+    for p in (ROOT / "build123d/src").rglob("*.py"):
+        text = p.read_text(encoding="utf-8")
+        if "Apache" in text:
+            apache.add(p.name)
+        if re.search(r"Lesser General Public|LGPL", text):
+            lgpl.add(p.name)
+    assert not apache & lgpl
+    assert {"_gp.py", "_ocp_refusal.py", "_kernel_ext.py"} <= lgpl
+    assert {"build_part.py", "geometry.py", "shape_core.py"} <= apache

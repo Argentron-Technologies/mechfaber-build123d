@@ -53,7 +53,7 @@ def test_backend_identity():
     k = _kbody.kernel()
     assert bd.__backend__.startswith(k.id + " ")
     assert bd.native_format() == f"{k.id}-native"
-    assert bd.__version__.startswith("0.14.0+mechfaber.")  # the exact value: test_port_fixes, from pyproject
+    assert bd.__version__.startswith("0.14.0.post")  # the exact value: test_port_fixes, from pyproject
 
 
 def test_use_backend_selects_and_refuses_unknown():

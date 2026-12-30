@@ -7,7 +7,7 @@ from a centre it is the kernel's conical projection (``project_curves_from``: th
 through each edge met with the face). Face by face and source edge by source edge, each projected edge
 running as its source does; a refusal raises.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

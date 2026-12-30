@@ -24,7 +24,7 @@ topology API, so the geometry comes from the active kernel:
 - labels: the element's own ``label_by`` attribute (not inherited; a ``use`` clone carries the referenced
   element's attributes).
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

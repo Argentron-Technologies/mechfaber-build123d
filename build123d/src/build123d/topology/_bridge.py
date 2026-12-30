@@ -8,7 +8,7 @@ packs arguments, reads results, and raises the kernel's refusal as BackendError 
 Conventions: build123d's transforms are column-vector 3x4 (``build123d._gp.gp_Trsf``); this module's are
 row-vector 4x4 (p' = p . A + t), converted by ``row4``; ICadKernel placements are column-vector 4x4.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations

@@ -10,7 +10,7 @@ directions of the edges are presented as OCCT's BRepPrim makes them. The kernel 
 from the body's topology in the solid's own frame (ICadKernel ``primitive_order``); anything else keeps
 the traversal order.
 
-Part of the faber backend of build123d (Apache-2.0, as build123d).
+Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 """
 
 from __future__ import annotations
