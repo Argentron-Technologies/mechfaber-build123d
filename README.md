@@ -129,6 +129,8 @@ python -m pytest adapters/solidcore/tests
 python -m pytest build123d/tests build123d/backend_tests
 ```
 
+The Rust build goes into the `artifacts` folder. To delete it: `git clean -xdf artifacts`.
+
 ## Support the project
 
 MechFaber Community is built and maintained by Argentron Technologies. If it is useful to you or your company,

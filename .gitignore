@@ -3,6 +3,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+/artifacts/
 /target/
 *.pyd
 *.so
@@ -11,7 +12,8 @@ dist/
 *.pdb
 *.whl
 # local builds on another copy of the kernel
-/.cargo/
+/.cargo/*
+!/.cargo/config.toml
 .pytest_cache/
 .venv/
 venv/
