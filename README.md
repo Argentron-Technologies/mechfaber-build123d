@@ -108,8 +108,9 @@ other. Most scripts need no change. These do:
 
 ### How close it is to the original
 
-build123d's own test suite runs on solidcore with 3,222 tests passed and 53 failed (version 0.14.0.post16, Windows). The
-original's example scripts are not part of that run. [The list of failures](.github/known_failures.txt) is in the
+build123d's own test suite has 3,278 tests. On solidcore, 53 of them fail on Windows and macOS, and 54 on Linux (version
+0.14.0.post16). The one more is a letter in Liberation Sans, Linux's stand-in for Arial, that the kernel refuses to grow
+by 0.3 mm; in that font it fails on Windows too. The original's example scripts are not part of that run. [The list of failures](.github/known_failures.txt) is in the
 repository. The main groups are:
 
 - shapes wrapped a whole turn around a cylinder, which come out without a seam edge;
