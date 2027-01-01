@@ -4,9 +4,10 @@
 # PyPI waits until the repository is public: a version there can never be replaced. For a release published before that,
 # use "Run workflow" with its tag later on.
 #
-# There is no stored key: PyPI trusts this workflow by name (Trusted Publishing). Both projects, mechfaber-build123d and
-# mechfaber-cad-kernel, need this repository, publish.yml and the environment "pypi" entered on pypi.org. A wheel whose
-# version is there already is skipped. mechfaber-cad-solidcore comes from MechFaber.CadKernel.
+# There is no stored key: PyPI trusts this workflow by name (Trusted Publishing). On pypi.org each project has this
+# repository, publish.yml and an environment of its own entered, because PyPI takes one new project for each combination:
+# mechfaber-cad-kernel has "pypi", and mechfaber-build123d has "pypi-build123d". A wheel whose version is there already is
+# skipped. mechfaber-cad-solidcore comes from MechFaber.CadKernel.
 name: Publish packages
 
 on:
@@ -22,22 +23,28 @@ permissions: {}
 
 jobs:
   pypi:
-    name: PyPI
+    name: PyPI (${{ matrix.project }})
     if: ${{ !github.event.repository.private }}
+    strategy:
+      max-parallel: 1 # the interface first: build123d needs it
+      matrix:
+        include:
+          - { project: mechfaber-cad-kernel, wheel: mechfaber_cad_kernel, environment: pypi }
+          - { project: mechfaber-build123d, wheel: mechfaber_build123d, environment: pypi-build123d }
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: pypi
+    environment: ${{ matrix.environment }}
     permissions:
       contents: read
       id-token: write
     steps:
-      - name: Take the wheels from the release
+      - name: Take the wheel from the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft -R "$GITHUB_REPOSITORY")" = false || { echo "::error::$TAG is still a draft"; exit 1; }
-          gh release download "$TAG" --pattern '*.whl' --dir dist -R "$GITHUB_REPOSITORY"
+          gh release download "$TAG" --pattern '${{ matrix.wheel }}-*.whl' --dir dist -R "$GITHUB_REPOSITORY"
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           skip-existing: true
