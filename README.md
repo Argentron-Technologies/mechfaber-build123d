@@ -33,7 +33,7 @@ the CAD scripts in MechFaber.
 pip install "mechfaber-build123d[solidcore]"
 ```
 
-It needs Python 3.11 or later and no compiler: the kernel comes finished, for Windows x64, Linux x64 and macOS on Apple
+It needs Python 3.11 to 3.14 and no compiler: the kernel comes finished, for Windows x64, Linux x64 and macOS on Apple
 silicon. If you have the original build123d, uninstall it first: this takes its place.
 
 This is the bracket in the picture above:
