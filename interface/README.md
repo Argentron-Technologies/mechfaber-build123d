@@ -10,4 +10,4 @@ With one adapter installed, that one is used. With several, name one in the envi
 `MECHFABER_CAD_KERNEL`, or call `mechfaber_cad_kernel.select("<id>")` before the first shape is made. A process
 works on one kernel.
 
-Licensed under the LGPL 2.1. Part of mechfaber-build123d, whose `adapters/README.md` says how to add a kernel.
+Licensed under the LGPL 2.1. Part of mechfaber-build123d, whose `docs/adding-a-kernel.md` says how to add a kernel.

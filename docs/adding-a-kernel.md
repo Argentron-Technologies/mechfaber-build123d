@@ -1,12 +1,15 @@
 # Adding a kernel
 
 An adapter is one package, `mechfaber-cad-<id>`, with one kernel compiled into it. It depends on the interface and on
-nothing else here. build123d needs no change. [solidcore](solidcore) is the example.
+nothing else here. build123d needs no change.
+
+The compiled side is not in this repository. It is in
+[MechFaber.CadKernel](https://github.com/Argentron-Technologies/MechFaber.CadKernel), which the .NET packages come from
+too. The folders named below are there, and solidcore is the example.
 
 ## 1. Implement `ICadKernel`
 
-`ICadKernel` is a Rust trait, in the repository MechFaber.CadKernel (`third_party/MechFaber.CadKernel/Abstraction`).
-The .NET packages use it too. In short:
+`ICadKernel` is a Rust trait, in `Abstraction`. In short:
 
 - Millimetres, radians, right-handed axes, 4x4 row-vector matrices (`p' = p . A + t`).
 - Shapes are immutable: every operation returns a new one.
@@ -14,11 +17,12 @@ The .NET packages use it too. In short:
 - Retries, healing and seam handling stay inside the implementation.
 - A method your kernel cannot answer returns `Unsupported`, and its capability is not claimed.
 
-`Adapters/SolidCore/adapter` there is the example. Its `tests` run the conformance cases every kernel must pass.
+`Adapters/SolidCore/adapter` is the example. Its `tests` run the conformance cases every kernel must pass.
 
 ## 2. Make the package
 
-The compiled module is a few lines, because `interface/native` holds the code all adapters share:
+`Bindings/Python/SolidCore` is the example. The compiled module is a few lines, because `Bindings/Python/native` holds
+the code all adapters share:
 
 ```rust
 #[pymodule]
@@ -39,4 +43,4 @@ Add the folder to `members` in the root `Cargo.toml`.
 
 ## 3. Run build123d on it
 
-Install the adapter, set `MECHFABER_CAD_KERNEL=<id>`, and run `build123d/tests` and `build123d/backend_tests`.
+Install the adapter, set `MECHFABER_CAD_KERNEL=<id>`, and run `build123d/tests` and `build123d/backend_tests` here.

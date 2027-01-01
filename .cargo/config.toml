@@ -1,3 +1,0 @@
-# What a build makes is in one folder, artifacts.
-[build]
-target-dir = "artifacts/cargo"

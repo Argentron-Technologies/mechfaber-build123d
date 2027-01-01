@@ -26,6 +26,7 @@ license:
 
 """
 
+import math
 import unittest
 from unittest.mock import Mock, patch, PropertyMock
 
@@ -139,14 +140,22 @@ class TestFilletFailures(unittest.TestCase):
         # faber backend: the reversed edge is made with the public API instead of OCP's Reversed()
         reversed_edge = edges[1].reversed()
         self.assertTrue(edges[1].is_same(reversed_edge))
-        selection = (edge for edge in [edges[3], edges[0], reversed_edge, edges[1]])
+        # faber backend: upstream's case rounds both long edges of one 2 mm side at 3 mm, which OCCT refuses.
+        # solidcore makes it since CadKernel 0.3.8: the rounds meet half way down. Its volume, by hand:
+        meet = math.sqrt(5)
+        under_arc = (2 * meet + 9 * math.asin(meet / 3)) / 2
+        by_hand = 800 - 20 * (2 * (3 * meet - under_arc) + 2 * (3 - meet))
+        self.assertAlmostEqual(plate.fillet(3, [edges[3], edges[1]]).volume, by_hand, 9)
+        # all four edges of the top are refused still
+        selection = (edge for edge in [edges[9], edges[0], reversed_edge, edges[1], edges[5], edges[11]])
         with self.assertRaises(ValueError) as caught:
             plate.fillet(3, selection)
         self.assertEqual(
             str(caught.exception),
-            "Failed creating a fillet with radius of 3 on 3 of 4 edges "
-            "(no starting solution: [0] at (-10, 0, -1), "
-            "[2] at (-10, 0, 1), [3] at (-10, 0, 1))" + self.advice,
+            "Failed creating a fillet with radius of 3 on 5 of 6 edges "
+            "(no starting solution: [0] at (0, -10, 1), "
+            "[2] at (-10, 0, 1), [3] at (-10, 0, 1), "
+            "[4] at (10, 0, 1), [5] at (0, 10, 1))" + self.advice,
         )
 
     def test_diagnostic_readback_failure(self):

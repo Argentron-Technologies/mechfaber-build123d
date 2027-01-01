@@ -14,7 +14,6 @@ INTERFACE = "mechfaber-cad-kernel"
 # folder: (licence it states, {licence file: a line of its text})
 PACKAGES = {
     "interface": ("LGPL-2.1-only", {"LICENSE": LGPL}),
-    "adapters/solidcore": ("LGPL-2.1-only AND Apache-2.0", {"licenses/LICENSE-LGPL-2.1.txt": LGPL, "licenses/LICENSE": APACHE}),
     "build123d": ("LGPL-2.1-only AND Apache-2.0", {"LICENSE": LGPL, "LICENSE-APACHE.txt": APACHE}),
 }
 
@@ -30,8 +29,7 @@ def ours(requirements):
 
 
 def test_every_package_is_listed_here():
-    assert {p.parent.relative_to(ROOT).as_posix() for pattern in ("*/pyproject.toml", "adapters/*/pyproject.toml")
-            for p in ROOT.glob(pattern)} == set(PACKAGES)
+    assert {p.parent.name for p in ROOT.glob("*/pyproject.toml")} == set(PACKAGES)
 
 
 @pytest.mark.parametrize("folder", PACKAGES)

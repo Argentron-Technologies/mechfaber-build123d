@@ -4,9 +4,9 @@
 # PyPI waits until the repository is public: a version there can never be replaced. For a release published before that,
 # use "Run workflow" with its tag later on.
 #
-# There is no stored key: PyPI trusts this workflow by name (Trusted Publishing). Each of the three projects,
-# mechfaber-build123d, mechfaber-cad-kernel and mechfaber-cad-solidcore, needs this repository, publish.yml and the
-# environment "pypi" entered on pypi.org. A wheel whose version is there already is skipped.
+# There is no stored key: PyPI trusts this workflow by name (Trusted Publishing). Both projects, mechfaber-build123d and
+# mechfaber-cad-kernel, need this repository, publish.yml and the environment "pypi" entered on pypi.org. A wheel whose
+# version is there already is skipped. mechfaber-cad-solidcore comes from MechFaber.CadKernel.
 name: Publish packages
 
 on:

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 # The interface only, in plain Python: no kernel and nothing compiled. An adapter package brings the kernel, such as
-# mechfaber-cad-solidcore (adapters/solidcore).
+# mechfaber-cad-solidcore, which is built in MechFaber.CadKernel.
 [project]
 name = "mechfaber-cad-kernel"
 version = "2.0.0"

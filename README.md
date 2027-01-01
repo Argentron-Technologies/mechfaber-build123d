@@ -81,14 +81,15 @@ flowchart TB
 | | Folder | Package | Licence |
 |---|---|---|---|
 | 1. Interface | [`interface`](interface) | `mechfaber-cad-kernel` | LGPL-2.1 |
-| 2. Adapters, one per kernel | [`adapters/solidcore`](adapters/solidcore) | `mechfaber-cad-solidcore` | LGPL-2.1, and Apache-2.0 for the solidcore in it |
+| 2. Adapters, one per kernel | in [MechFaber.CadKernel](https://github.com/Argentron-Technologies/MechFaber.CadKernel) | `mechfaber-cad-solidcore` | LGPL-2.1, and Apache-2.0 for the solidcore in it |
 | 3. build123d | [`build123d`](build123d) | `mechfaber-build123d` | LGPL-2.1, and Apache-2.0 for the original build123d code |
 
 build123d and the adapters each depend on the interface, and never on each other. An adapter for Open CASCADE
-Technology, `mechfaber-cad-occt`, is planned and not written yet. [Adding a kernel](adapters/README.md) shows how to
-write one.
+Technology, `mechfaber-cad-occt`, is planned and not written yet. [Adding a kernel](docs/adding-a-kernel.md) shows
+how to write one.
 
-The Rust side of the adapters is in `third_party/MechFaber.CadKernel`, which the .NET packages use too.
+This repository is plain Python. The adapter is compiled in MechFaber.CadKernel, in the same build as the .NET package,
+and used here as a finished wheel. [`kernel.txt`](kernel.txt) names the release it is taken from.
 
 ## Moving from build123d
 
@@ -110,26 +111,22 @@ repository. The main groups are:
 - edges, vertices and seams that come in another order or place, so a script that picks one by its number can pick
   another. Select by position, axis or type instead.
 
-## Build from source
+## Install from source
 
-The packages are not on PyPI yet. You need Python 3.11 or later, Rust and a C++ compiler.
+The packages are not on PyPI yet. You need Python 3.11 or later, and no compiler: the kernel comes finished, for Windows
+x64, Linux x64 and macOS on Apple silicon. With [uv](https://docs.astral.sh/uv/), in a clone of this repository:
 
 ```sh
-git submodule update --init third_party/MechFaber.CadKernel
-git -C third_party/MechFaber.CadKernel submodule update --init third_party/draco
-pip install -e interface ./adapters/solidcore -e "build123d[development]"
+uv venv
+bash .github/install.sh -e interface -e "build123d[solidcore]"
 ```
 
 Then run the tests:
 
 ```sh
-python -m pytest tests                      # the licences and dependencies of the packages
-python -m pytest interface/tests
-python -m pytest adapters/solidcore/tests
-python -m pytest build123d/tests build123d/backend_tests
+uv run --no-project python -m pytest tests/test_licences.py   # the licences and dependencies of the packages
+bash .github/test.sh                                          # everything else
 ```
-
-The Rust build goes into the `artifacts` folder. To delete it: `git clean -xdf artifacts`.
 
 ## Support the project
 
@@ -146,10 +143,10 @@ contains or builds on keeps its own licence:
 
 | What | Where | Licence |
 |---|---|---|
-| Argentron's code: the interface, the adapter, and our changes and additions to build123d | the whole repository | LGPL-2.1 |
+| Argentron's code: the interface, and our changes and additions to build123d | the whole repository | LGPL-2.1 |
 | Code translated from Open CASCADE Technology | `build123d/src/build123d/_gp.py` | LGPL-2.1 |
 | The original build123d code, copyright Roger Maitland and the build123d contributors | in `build123d` | Apache-2.0 |
-| solidcore | not in this repository; the build fetches it, and the adapter's package contains it | Apache-2.0 |
+| solidcore | not in this repository; the adapter's package contains it | Apache-2.0 |
 
 The original build123d, without our changes, is at [gumyr/build123d](https://github.com/gumyr/build123d). The text of the
 Apache License 2.0 is in [build123d/LICENSE-APACHE.txt](build123d/LICENSE-APACHE.txt), and

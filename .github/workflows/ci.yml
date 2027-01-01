@@ -1,5 +1,6 @@
-# Checks the licences and the plain Python packages, then builds the solidcore adapter and runs every test on it. Pull
-# requests from forks run here too: this workflow has no secrets.
+# Checks the licences and the packages, then runs every test on the solidcore adapter. Nothing is compiled here: the
+# adapter is the finished wheel of the MechFaber.CadKernel release that kernel.txt names. Pull requests from forks run
+# here too: this workflow has no secrets.
 name: CI
 
 on:
@@ -32,45 +33,30 @@ jobs:
         run: uv venv && uv pip install ./interface pytest
       - name: Test
         run: |
-          uv run --no-project python -m pytest tests -q
+          uv run --no-project python -m pytest tests/test_licences.py -q
           uv run --no-project python -m pytest interface/tests -q
-      - name: The plain Python packages build
+      - name: The packages build
         run: uv build --wheel interface -o dist && uv build --wheel build123d -o dist
 
   test:
     name: Test (${{ matrix.os }})
     needs: packages
-    # The adapter is built from MechFaber.CadKernel. While that repository is private, this one's token cannot read it.
-    if: ${{ !github.event.repository.private }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2025, macos-15]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
-      - uses: dtolnay/rust-toolchain@8cab4547655b62d0ed0d7dbbfdf65b310593c75c # 1.92.0
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          workspaces: ". -> artifacts/cargo"
-          cache-on-failure: true # the kernel is the long part, and a failed test does not make it stale
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.13"
-      - name: Build and install the three packages
-        run: uv venv && uv pip install ./interface ./adapters/solidcore ./build123d pytest pytest-xdist
-      - name: Test the interface, the adapter and the backend
+      - name: Install the packages and the finished kernel
         shell: bash
-        run: |
-          for tests in interface/tests adapters/solidcore/tests build123d/backend_tests; do
-            uv run --no-project python -m pytest "$tests" -q
-          done
-      - name: build123d's own tests
+        run: uv venv && bash .github/install.sh ./interface "./build123d[solidcore]"
+      - name: Test
         shell: bash
-        run: |
-          uv run --no-project python -m pytest build123d/tests -q -n auto --junitxml=suite.xml || true
-          uv run --no-project python .github/known_failures.py suite.xml
+        run: bash .github/test.sh
