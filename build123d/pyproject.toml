@@ -11,8 +11,9 @@ build-backend = "setuptools.build_meta"
 name = "mechfaber-build123d"
 version = "0.14.0.post16"
 authors = [
-    {name = "Roger Maitland", email = "gumyr9@gmail.com"},
+    {name = "Roger Maitland"},
 ]
+maintainers = [{name = "Argentron Technologies"}]
 description = "A Kernel Independent implementation for build123d"
 readme = "README.md"
 requires-python = ">= 3.11, < 3.15"
@@ -45,6 +46,8 @@ dependencies = [
 ]
 
 [project.urls]
+"Homepage" = "https://mechfaber.com"
+"Source" = "https://github.com/Argentron-Technologies/mechfaber-build123d"
 "Upstream" = "https://github.com/gumyr/build123d"
 
 [project.optional-dependencies]

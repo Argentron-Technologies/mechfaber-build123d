@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Argentron-Technologies/MechFaber.CadKernel/main/docs/icon.png" width="96" alt="MechFaber">
+
 # mechfaber-cad-kernel
 
 One Python interface to B-rep CAD kernels. This package has no kernel in it. Install an adapter with it:

@@ -13,7 +13,12 @@ requires-python = ">=3.10"
 license = "LGPL-2.1-only"
 license-files = ["LICENSE"]
 classifiers = ["Programming Language :: Python :: 3"]
+authors = [{name = "Argentron Technologies"}]
 dependencies = ["numpy>=1.21"]
+
+[project.urls]
+Homepage = "https://mechfaber.com"
+Source = "https://github.com/Argentron-Technologies/mechfaber-build123d"
 
 [project.optional-dependencies]
 test = ["pytest"]

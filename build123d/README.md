@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/Argentron-Technologies/MechFaber.CadKernel/main/docs/icon.png" width="96" alt="MechFaber">
+
 # mechfaber-build123d
 
 A Kernel Independent implementation for build123d.
