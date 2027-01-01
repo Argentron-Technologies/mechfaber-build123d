@@ -29,6 +29,13 @@ the CAD scripts in MechFaber.
 
 ## Model a part
 
+```sh
+pip install "mechfaber-build123d[solidcore]"
+```
+
+It needs Python 3.11 or later and no compiler: the kernel comes finished, for Windows x64, Linux x64 and macOS on Apple
+silicon. If you have the original build123d, uninstall it first: this takes its place.
+
 This is the bracket in the picture above:
 
 ```python
@@ -113,8 +120,7 @@ repository. The main groups are:
 
 ## Install from source
 
-The packages are not on PyPI yet. You need Python 3.11 or later, and no compiler: the kernel comes finished, for Windows
-x64, Linux x64 and macOS on Apple silicon. With [uv](https://docs.astral.sh/uv/), in a clone of this repository:
+This needs no compiler either. With [uv](https://docs.astral.sh/uv/), in a clone of this repository:
 
 ```sh
 uv venv
