@@ -1,5 +1,7 @@
 """STEP import: a product's own solids beside its components, and solids that could not be read."""
 
+import re
+
 import pytest
 
 import build123d as bd
@@ -47,4 +49,47 @@ def test_a_file_with_a_solid_that_does_not_read_is_refused_by_name(tmp_path, mon
 
     monkeypatch.setattr(_exchange_step, "_native", Native())
     with pytest.raises(ValueError, match="1 of its solids could not be read: #40: a face without an outer loop"):
+        bd.import_step(file)
+
+
+def _with_bad_surface(tmp_path, shell):
+    """A box, and beside it a surface model of one ``shell`` whose face lies on a surface that is not there."""
+    file = tmp_path / "surface.step"
+    bd.export_step(bd.Box(2, 2, 2), file)
+    text = file.read_text(encoding="utf-8")
+    shape = re.search(r"ADVANCED_BREP_SHAPE_REPRESENTATION\('[^']*',\(", text)
+    face = re.search(r"#\d+\s*=\s*ADVANCED_FACE\('[^']*',(\([^)]*\)),#\d+,(\.[TF]\.)\)", text)
+    text = text[: shape.end()] + "#900003," + text[shape.end():]
+    end = text.rindex("ENDSEC;")
+    text = (text[:end] + f"#900000=CARTESIAN_POINT('',(0.,0.,0.));\n#900001=ADVANCED_FACE('',{face.group(1)},#900000,{face.group(2)});\n"
+            f"#900002={shell}('',(#900001));\n#900003=SHELL_BASED_SURFACE_MODEL('',(#900002));\n" + text[end:])
+    file.write_text(text, encoding="utf-8")
+    return file
+
+
+def test_an_open_surface_that_does_not_read_is_left_out_with_a_warning(tmp_path):
+    file = _with_bad_surface(tmp_path, "OPEN_SHELL")
+
+    with pytest.warns(UserWarning, match="an open surface could not be read and is left out: #900003"):
+        read = bd.import_step(file)
+
+    assert [round(s.volume, 6) for s in read.solids()] == [8]
+
+
+def test_a_closed_shell_that_does_not_read_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="1 of its solids could not be read: #900003"):
+        bd.import_step(_with_bad_surface(tmp_path, "CLOSED_SHELL"))
+
+
+def test_a_real_solid_that_does_not_read_is_refused(tmp_path):
+    file = tmp_path / "two.step"
+    bd.export_step(bd.Compound([bd.Box(1, 1, 1), bd.Pos(5, 0, 0) * bd.Box(1, 1, 1)]), file)
+    text = file.read_text(encoding="utf-8")
+    # the last box's first face, put on a point
+    face = list(re.finditer(r"(ADVANCED_FACE\('[^']*',\([^)]*\),)#\d+", text))[-1]
+    text = text[: face.end(1)] + "#900000" + text[face.end():]
+    end = text.rindex("ENDSEC;")
+    file.write_text(text[:end] + "#900000=CARTESIAN_POINT('',(0.,0.,0.));\n" + text[end:], encoding="utf-8")
+
+    with pytest.raises(ValueError, match="1 of its solids could not be read"):
         bd.import_step(file)

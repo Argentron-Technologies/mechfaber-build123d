@@ -13,6 +13,8 @@ Part of the faber backend of build123d (LGPL-2.1; see NOTICE).
 
 from __future__ import annotations
 
+import re
+import warnings
 from datetime import datetime
 from typing import Any
 
@@ -153,6 +155,20 @@ def _place_compound(comp, m) -> None:
     comp._wrapped = node
 
 
+def _is_open_surface(text: str, failure: str) -> bool:
+    """Whether what could not be read (``#item: why``) is a surface model of open shells only: it bounds no
+    material, so every solid of the file is there without it. A closed shell, or anything else, is not."""
+
+    def record(item: str) -> str:
+        found = re.search(rf"(?:^|;)\s*#{item}\s*=\s*([^;]*);", text, re.MULTILINE)
+        return found.group(1) if found else ""
+
+    item = re.match(r"#(\d+):", failure)
+    model = re.match(r"SHELL_BASED_SURFACE_MODEL\s*\(\s*'(?:[^']|'')*'\s*,\s*\(([\s#\d,]*)\)\s*\)", record(item.group(1))) if item else None
+    shells = re.findall(r"#(\d+)", model.group(1)) if model else []
+    return bool(shells) and all(re.match(r"OPEN_SHELL\s*\(", record(shell)) for shell in shells)
+
+
 def read_step(path: str):
     """import_step: the file's shapes as upstream returns them (see importers.import_step)."""
     from build123d._knodes import EdgeNode, FaceNode, ShellNode, SolidNode
@@ -167,9 +183,14 @@ def read_step(path: str):
         products, roots, loose, failures = _native.read_step_tree(_bridge.NK(), text)
     except _bridge.KernelError as e:
         raise ValueError(f"Failed to read STEP file {path}: {e}") from None
-    if failures:
+    surfaces = [str(f) for f in failures if _is_open_surface(text, str(f))]
+    solids = [str(f) for f in failures if str(f) not in surfaces]
+    if solids:
         # a part missing some of its solids is not the part: named, never left out
-        raise ValueError(f"STEP file {path}: {len(failures)} of its solids could not be read: " + "; ".join(map(str, failures)))
+        raise ValueError(f"STEP file {path}: {len(solids)} of its solids could not be read: " + "; ".join(solids))
+    for surface in surfaces:
+        # a surface that bounds nothing takes no material with it; said, so nobody looks for it in vain
+        warnings.warn(f"STEP file {path}: an open surface could not be read and is left out: {surface}", stacklevel=3)
     prod = {pd: (name, bodies, curves, kids) for pd, name, bodies, curves, kids in products}
 
     def leaf_shape(body):
