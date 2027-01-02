@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mechfaber-build123d"
-version = "0.14.0.post16"
+version = "0.14.0.post17"
 authors = [
     {name = "Roger Maitland"},
 ]
